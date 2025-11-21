@@ -1,0 +1,15 @@
+{
+  "station_name": "Новосоветское",
+  "station_code": 5117,
+  "oy": 700,
+  "ny": 550,
+  "poima": 410,
+  "geoobject": "Уссури",
+  "period_levels": [],
+  "period_falls": [],
+  "level_last": 423,
+  "level_last_date": "2024-09-19 22:00:00",
+  "norms": [],
+  "level_with_AGK": null,
+  "level_with_AGK_date": null
+}

@@ -1,0 +1,24 @@
+{
+  "enableStatusBarItem": true,
+  "enableQuickPick": true,
+  "uploadOnSave": false,
+  "autoDelete": false,
+  "checkGitignore": false,
+  "activeTargets": ["NodeJs_sender"],
+  "concurrency": 5,
+  "ignore": [".git/**/*", ".vscode/**/*"],
+  "include": [],
+  "targets": [
+    {
+      "name": "NodeJs_sender",
+      "type": "sftp",
+      "host": "10.8.3.87",
+      "port": 22,
+      "user": "root",
+      "password": "lsdjfhgU^54",
+      "dir": "nodejs_sender/",
+      "privateKey": null,
+      "passphrase": null
+    }
+  ]
+}

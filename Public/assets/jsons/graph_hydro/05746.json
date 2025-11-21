@@ -1,0 +1,15 @@
+{
+  "station_name": "Смидович",
+  "station_code": 5746,
+  "oy": 0,
+  "ny": 0,
+  "poima": 0,
+  "geoobject": "Большой Ин",
+  "period_levels": [],
+  "period_falls": [],
+  "level_last": 295,
+  "level_last_date": "2025-08-23 22:00:00",
+  "norms": [],
+  "level_with_AGK": null,
+  "level_with_AGK_date": null
+}

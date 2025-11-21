@@ -1,0 +1,15 @@
+{
+  "station_name": "Переяславка",
+  "station_code": 5354,
+  "oy": 450,
+  "ny": 350,
+  "poima": 250,
+  "geoobject": "Кия",
+  "period_levels": [],
+  "period_falls": [],
+  "level_last": 252,
+  "level_last_date": "2025-05-21 22:00:00",
+  "norms": [],
+  "level_with_AGK": null,
+  "level_with_AGK_date": null
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="2cb4a5d8-439e-4d2c-a8e5-4f2483bab7bd" name="10.8.3.87">
+        <fileTransfer rootFolder="/nodejs_sender" accessType="SFTP" host="10.8.3.87" port="22" sshConfigId="8da2e1ca-8aeb-4e37-a2d1-e0f5a3b62807" sshConfig="root@10.8.3.87:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

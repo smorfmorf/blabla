@@ -1,0 +1,15 @@
+{
+  "station_name": "ГП2 р.Сита-с.К-Волконское",
+  "station_code": 5395,
+  "oy": 0,
+  "ny": 0,
+  "poima": 0,
+  "geoobject": "",
+  "period_levels": [],
+  "period_falls": [],
+  "level_last": 537.3,
+  "level_last_date": "2022-06-29 04:00:28",
+  "norms": [],
+  "level_with_AGK": null,
+  "level_with_AGK_date": null
+}

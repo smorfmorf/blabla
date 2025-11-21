@@ -1,0 +1,10 @@
+﻿
+@media print {
+    body {
+        color: red;
+    }
+    .dataTables th, td {
+        color: red;
+        white-space: normal;
+    }
+}

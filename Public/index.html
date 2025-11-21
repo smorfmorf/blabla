@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Портал Гидрология - Пост</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <!-- Google Fonts -->
+    <!--    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&subset=latin,cyrillic-ext" rel="stylesheet" type="text/css">-->
+    <!--    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">-->
+    <!-- Waves Effect Css -->
+    <!--    <link href="assets/plugins/node-waves/waves.css" rel="stylesheet"/>-->
+    <!-- Animation Css -->
+    <!--    <link href="assets/plugins/animate-css/animate.css" rel="stylesheet"/>-->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <!-- AdminBSB Themes. You can choose a theme from css/themes instead of get all themes -->
+    <!--    <link href="assets/css/themes/all-themes.min.css" rel="stylesheet"/>-->
+    <style>
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            background-color: #2196f3;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+        }
+
+        .openbtn:hover {
+            background-color: #808080;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css"
+        href="assets/plugins/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/plugins/DataTables/Buttons-1.5.4/css/buttons.jqueryui.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="assets/plugins/DataTables/Responsive-2.2.2/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="assets/plugins/DataTables/RowGroup-1.1.0/css/rowGroup.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="assets/plugins/DataTables/KeyTable-2.5.0/css/keyTable.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="assets/plugins/DataTables/FixedHeader-3.1.4/css/fixedHeader.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/main.css">
+    <link rel="stylesheet" media="print" href="assets/css/print.css">
+    <base href="/" />
+</head>
+
+<body class="">
+    <div class="spinner-main"
+        style="z-index: 99999999;position: fixed;top:0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;overflow: hidden;background-color:rgba(65,142,220,0.7); text-align: center; display: none;">
+        <div class="loader" style="position: relative;top:50%;left: 0;">
+            <div class="preloader">
+                <div class="spinner-layer pl-red">
+                    <div class="circle-clipper left">
+                        <div class="circle"></div>
+                    </div>
+                    <div class="circle-clipper right">
+                        <div class="circle"></div>
+                    </div>
+                </div>
+            </div>
+            <h2 style="color:white">Подождите обновляются данные...</h2>
+        </div>
+    </div>
+    <div class="m-l-50 m-r-50">
+        <!--    <div class="btn-group" role="group">-->
+        <!--        <button id="btnGroupVerticalDrop1" type="button" class="btn waves-effect dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" style="color:#2196f3">-->
+        <!--            Профиль <span class="caret"></span>-->
+        <!--        </button>-->
+        <!--        <ul class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop1">-->
+        <!--            <li>-->
+        <!--                <a href="javascript:void(0);">-->
+        <!--                    <i class="material-icons">person</i>-->
+        <!--                    hydro_hab-->
+        <!--                </a>-->
+        <!--            </li>-->
+        <!--            <li role="separator" class="divider"></li>-->
+        <!--        </ul>-->
+        <!--    </div>-->
+        <div class="container-fluid">
+
+            <div class="tabs-wrapper">
+                <div class="tabs">
+                    <span role="presentation" class="tab active">Информация</span>
+                    <span role="presentation" class="tab">Отправка: KH-15</span>
+                    <span role="presentation" class="tab">Отправка: служебная</span>
+                    <span role="presentation" class="tab bull-day">Ежедневный бюллетень</span>
+                    <span role="presentation" class="tab report">Отчет о доставке</span>
+                    <span role="presentation" class="tab setting-tab">Настройки</span>
+                </div>
+                <div class="tabs-content">
+                    <div class="tab-item">
+                        <div class="card container-fluid">
+                            <div class="header">
+                                <div class="row clearfix">
+                                    <div class="card">
+                                        <div class="body">
+                                            <button class="btn bg-cyan waves-effect m-b-15" type="button"
+                                                data-toggle="collapse" data-target="#collapses" aria-expanded="true"
+                                                aria-controls="collapses" id="collapse_btn">Скрыть/показать фильтр
+                                            </button>
+                                            <div class="stations-section">
+                                                <div class=" posts" id="" aria-expanded="true" style="">
+                                                    <h2 class="card-inside-title text-center">Пост</h2>
+                                                    <div class=" bootstrap-select show-tick form-control">
+                                                        <select class="form-control" id="posts_selecter"
+                                                            data-live-search="true" data-actions-box="true">
+                                                            <option value="05001" selected="selected">05001 -
+                                                                Екатерино-Никольск.</option>
+                                                            <option value="05004">05004 - Ленинск</option>
+                                                            <option value="05008">05008 - Нижнеспасское</option>
+                                                            <option value="05009">05009 - Казакевичево</option>
+                                                            <option value="05012">05012 - Хабаровск</option>
+                                                            <option value="05013">05013 - Хабаровск</option>
+                                                            <option value="05016">05016 - Елабуга</option>
+                                                            <option value="05019">05019 - Троицкое</option>
+                                                            <option value="05020">05020 - Малмыж</option>
+                                                            <option value="05024">05024 - Комсомольск-на-Амуре</option>
+                                                            <option value="05031">05031 - Мариинское</option>
+                                                            <option value="05063">05063 - Биробиджан</option>
+                                                            <option value="05115">05115 - Шереметьево</option>
+                                                            <option value="05117">05117 - Новосоветское</option>
+                                                            <option value="05336">05336 - Среднехорский</option>
+                                                            <option value="05349">05349 - Лзп Катэн</option>
+                                                            <option value="05354">05354 - Переяславка</option>
+                                                            <option value="05358">05358 - Архангеловка</option>
+                                                            <option value="05364">05364 - Верховье Урми</option>
+                                                            <option value="05365">05365 - Кукан</option>
+                                                            <option value="05370">05370 - Урми</option>
+                                                            <option value="05375">05375 - Кур</option>
+                                                            <option value="05383">05383 - р.Кур - с.Новокуровка</option>
+                                                            <option value="05395">05395 - ГП2 р.Сита-с.К-Волконское
+                                                            </option>
+                                                            <option value="05397">05397 - р. Анюй ниже Гобилли</option>
+                                                            <option value="05403">05403 - Манома 1-я</option>
+                                                            <option value="05746">05746 - Смидович</option>
+                                                            <option value="05805">05805 - Николаевск-на-Амуре</option>
+                                                            <option value="06005">06005 - Джалинда</option>
+                                                            <option value="06010">06010 - Черняево</option>
+                                                            <option value="06016">06016 - Кумара</option>
+                                                            <option value="06022">06022 - Благовещенск</option>
+                                                            <option value="06275">06275 - Заречная Слобода</option>
+                                                            <option value="06286">06286 - Мазаново</option>
+                                                            <option value="06287">06287 - Суражевка</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row clearfix">
+                                                    <button type="button" class="btn btn-info waves-effect"
+                                                        onclick="updateData();">
+                                                        <span>ЗАГРУЗИТЬ</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="body printable1">
+                            <div class="card container-fluid">
+                                <div class="header">
+                                    <div class="row clearfix ">
+                                        <div class="body printable1">
+                                            <div class="row clearfix">
+                                                <h2>
+                                                    Информация с поста <a id="post_n_i"></a>
+                                                </h2>
+                                                <h2>
+                                                    За период: <a id="period_ch"></a>
+                                                </h2>
+                                            </div>
+                                            <div class="row clearfix">
+                                                <div class="card container-fluid">
+                                                    <div id="chart_container"
+                                                        class=" justify-content-center align-items-center"></div>
+                                                </div>
+                                            </div>
+                                            <div class="row clearfix">
+                                                <div class="table-responsive container-fluid">
+                                                    <table
+                                                        class="table table-bordered table-striped table-hover dataTable js-exportable"
+                                                        id="charts_table">
+                                                        <thead></thead>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-item">
+                    <div class="card container-fluid">
+                        <div class="header">
+                            <h4 class="text-center">Отправка информации в Дальневосточное УГМС</h4>
+                        </div>
+                        <div class="body">
+                            <div class="panel-group" id="kh15_group" role="tablist" aria-multiselectable="true">
+                                <div class="panel panel-primary panel-original">
+                                    <div class="panel-heading" role="tab" id="headingOne_1">
+                                        <h4 class="panel-title">
+                                            <div role="button" data-toggle="collapse" href="#collapseOne_1"
+                                                aria-expanded="true" aria-controls="collapseOne_1">Основной блок
+                                                телеграммы КН-15
+                                            </div>
+                                        </h4>
+                                    </div>
+                                    <div id="collapseOne_1" class="panel-collapse collapse in" role="tabpanel"
+                                        aria-labelledby="headingOne_1" aria-expanded="true">
+                                        <div class="panel-body">
+                                            <div class="row clearfix">
+                                                <div class="body">
+                                                    <div class="row clearfix">
+                                                        <div class="col-md-3">
+                                                            <h2 class="card-inside-title text-center">Выберите пост</h2>
+                                                            <div class=" bootstrap-select show-tick form-control">
+                                                                <select class="form-control" id="posts_sender"
+                                                                    data-live-search="true" data-actions-box="true">
+                                                                    <option value="05001">05001 - Екатерино-Никольск.
+                                                                    </option>
+                                                                    <option value="05004">05004 - Ленинск</option>
+                                                                    <option value="05008">05008 - Нижнеспасское</option>
+                                                                    <option value="05009">05009 - Казакевичево</option>
+                                                                    <option value="05012">05012 - Хабаровск</option>
+                                                                    <option value="05013">05013 - Хабаровск</option>
+                                                                    <option value="05016">05016 - Елабуга</option>
+                                                                    <option value="05019">05019 - Троицкое</option>
+                                                                    <option value="05020">05020 - Малмыж</option>
+                                                                    <option value="05024">05024 - Комсомольск-на-Амуре
+                                                                    </option>
+                                                                    <option value="05031">05031 - Мариинское</option>
+                                                                    <option value="05063">05063 - Биробиджан</option>
+                                                                    <option value="05115">05115 - Шереметьево</option>
+                                                                    <option value="05117">05117 - Новосоветское</option>
+                                                                    <option value="05336">05336 - Среднехорский</option>
+                                                                    <option value="05349">05349 - Лзп Катэн</option>
+                                                                    <option value="05354">05354 - Переяславка</option>
+                                                                    <option value="05358">05358 - Архангеловка</option>
+                                                                    <option value="05364">05364 - Верховье Урми</option>
+                                                                    <option value="05365">05365 - Кукан</option>
+                                                                    <option value="05370">05370 - Урми</option>
+                                                                    <option value="05375">05375 - Кур</option>
+                                                                    <option value="05383">05383 - р.Кур - с.Новокуровка
+                                                                    </option>
+                                                                    <option value="05395">05395 - ГП2
+                                                                        р.Сита-с.К-Волконское</option>
+                                                                    <option value="05397">05397 - р. Анюй ниже Гобилли
+                                                                    </option>
+                                                                    <option value="05403">05403 - Манома 1-я</option>
+                                                                    <option value="05746">05746 - Смидович</option>
+                                                                    <option value="05805">05805 - Николаевск-на-Амуре
+                                                                    </option>
+                                                                    <option value="06005">06005 - Джалинда</option>
+                                                                    <option value="06010">06010 - Черняево</option>
+                                                                    <option value="06016">06016 - Кумара</option>
+                                                                    <option value="06022">06022 - Благовещенск</option>
+                                                                    <option value="06275">06275 - Заречная Слобода
+                                                                    </option>
+                                                                    <option value="06286">06286 - Мазаново</option>
+                                                                    <option value="06287">06287 - Суражевка</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <h2 class="card-inside-title text-center">Период данных</h2>
+                                                            <div class=" bootstrap-select show-tick form-control">
+                                                                <select class="form-control" title="Ничего не выбрано"
+                                                                    id="tel_period" data-live-search="true"
+                                                                    data-actions-box="true">
+                                                                    <option value="08" selected="selected">Текущие на
+                                                                        08:00</option>
+                                                                    <option value="12">Текущие на 12:00</option>
+                                                                    <option value="custom">Другое</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3" id="tel_data" style="display:none">
+                                                            <h2 class="card-inside-title text-center">Период</h2>
+                                                            <div class="form-group form-float form-control">
+                                                                <div class="form-line">
+                                                                    <input type="text"
+                                                                        class="form-control custom_period"
+                                                                        name="custom_period" id="custom_period"
+                                                                        data-inputmask="'mask': '9', 'repeat': 2, 'greedy' : false">
+                                                                    <label class="form-label"></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row clearfix">
+                                                        <div class="col-md-3">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text"
+                                                                        class="form-control w_level reset"
+                                                                        name="w_level" inputmode="numeric">
+                                                                    <label class="form-label">Уровень воды (см)</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3 ">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line disabled ">
+                                                                    <input type="text" class="form-control w_change "
+                                                                        name="w_change" id="w_change"
+                                                                        inputmode="numeric"
+                                                                        data-inputmask="'alias': 'numeric'">
+                                                                    <label class="form-label">Изменение уровня
+                                                                        (см)</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text" class="form-control w_20 reset"
+                                                                        name="w_20" inputmode="numeric">
+                                                                    <label class="form-label">Уровень воды на 20:00
+                                                                        (см)</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3 temperature_block">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text" class="form-control w_t reset"
+                                                                        name="w_t" inputmode="numeric">
+                                                                    <label class="form-label">Температура воды</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3 temperature_block">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text" class="form-control a_t reset"
+                                                                        name="a_t" inputmode="numeric">
+                                                                    <label class="form-label">Температура
+                                                                        воздуха</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3 fall_block">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text" class="form-control rate reset"
+                                                                        name="rate" inputmode="numeric">
+                                                                    <label class="form-label">Расход воды (м3/с)</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-3 fall_block">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text" class="form-control fall reset"
+                                                                        name="fall" inputmode="numeric">
+                                                                    <label class="form-label">Осадки (мм)</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-2 fall_block">
+                                                            <div
+                                                                class="bootstrap-select show-tick form-control fall_selector orig">
+                                                                <select class="form-control selectpicker fall_dur"
+                                                                    title="Период выпадения" id="fall_dur">
+                                                                    <option value="">Ничего</option>
+                                                                    <option value="0">Менее 1 ч</option>
+                                                                    <option value="1">От 1 ч до 3 ч</option>
+                                                                    <option value="2">От 3 ч до 6 ч</option>
+                                                                    <option value="3">От 6 ч до 12 ч</option>
+                                                                    <option value="4">Более 12 ч</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row clearfix icesnow">
+                                                        <div class="col-md-3">
+                                                            <div class="form-group form-float">
+                                                                <div class="form-line">
+                                                                    <input type="text" class="form-control ice_h reset"
+                                                                        name="ice_h" inputmode="numeric">
+                                                                    <label class="form-label">Толщина льда</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-2 icesnow">
+                                                            <div
+                                                                class="bootstrap-select show-tick form-control snow_selector orig">
+                                                                <select class="form-control selectpicker snow_h"
+                                                                    title="Снега нет" id="snow_h">
+                                                                    <option value="0">Снега нет</option>
+                                                                    <option value="1">Менее 5</option>
+                                                                    <option value="2">5-10</option>
+                                                                    <option value="3">11-15</option>
+                                                                    <option value="4">16-20</option>
+                                                                    <option value="5">21-25</option>
+                                                                    <option value="6">26-35</option>
+                                                                    <option value="7">36-50</option>
+                                                                    <option value="8">51-70</option>
+                                                                    <option value="9">Выше 50</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row clearfix ice_group">
+                                                            <div class="col-md-2 align-center" id="ice_add">
+                                                                <h4 class="card-inside-title text-center">Ледовые
+                                                                    явления</h4>
+                                                                <button type="button"
+                                                                    class="btn btn-secondary waves-effect clone-selector">Добавить</button>
+                                                                <button type="button"
+                                                                    class="btn btn-secondary waves-effect clone-delete">Удалить</button>
+                                                            </div>
+                                                            <div class="col-md-2 ice_selector original">
+                                                                <div class=" bootstrap-select show-tick form-control">
+                                                                    <select class="form-control selectpicker"
+                                                                        title="Ничего не выбрано" id="istate_selecter"
+                                                                        data-live-search="true" data-size="8">
+                                                                        <option value="">Ничего</option>
+                                                                        <option value="11">11 - сало</option>
+                                                                        <option value="12">12 - снежура</option>
+                                                                        <option value="13">13 - забереги</option>
+                                                                        <option value="14">14 - припай &gt;100 м
+                                                                        </option>
+                                                                        <option value="15">15 - забереги нависшие
+                                                                        </option>
+                                                                        <option value="16">16 - лдх</option>
+                                                                        <option value="17">17 - лдх из притока</option>
+                                                                        <option value="18">18 - лдх поверх льда</option>
+                                                                        <option value="19">19 - шгх</option>
+                                                                        <option value="20">20 - внутриводный лед
+                                                                        </option>
+                                                                        <option value="21">21 - пятры</option>
+                                                                        <option value="22">22 - осевший лед</option>
+                                                                        <option value="23">23 - навалы льда</option>
+                                                                        <option value="24">24 - ледяная перемычка в
+                                                                            створе поста</option>
+                                                                        <option value="25">25 - ледяная перемычка в/п
+                                                                        </option>
+                                                                        <option value="26">26 - ледяная перемычка н/п
+                                                                        </option>
+                                                                        <option value="27">27 - Плавучий лед покрывает,
+                                                                            80 % водной поверхности</option>
+                                                                        <option value="28">28 - Плавучий лед покрывает,
+                                                                            90 % водной поверхности</option>
+                                                                        <option value="29">29 - Плавучий лед покрывает,
+                                                                            100 % водной поверхности</option>
+                                                                        <option value="30">30 - затор льда в/п</option>
+                                                                        <option value="31">31 - затор льда н/п</option>
+                                                                        <option value="32">32 - затор льда искуственно
+                                                                            разрушается</option>
+                                                                        <option value="33">33 - В районе станции чисто,
+                                                                            ниже станции ледостав</option>
+                                                                        <option value="34">34 - зажор в/п</option>
+                                                                        <option value="35">35 - зажор н/п</option>
+                                                                        <option value="36">36 - зажор льда искуственно
+                                                                            разрушается</option>
+                                                                        <option value="37">37 - вода на льду</option>
+                                                                        <option value="38">38 - вода поверх льда
+                                                                        </option>
+                                                                        <option value="39">39 - закраины</option>
+                                                                        <option value="40">40 - лед потемнел</option>
+                                                                        <option value="41">41 - снежница</option>
+                                                                        <option value="42">42 - лед подняло</option>
+                                                                        <option value="43">43 - подвижка льда</option>
+                                                                        <option value="44">44 - разводья</option>
+                                                                        <option value="45">45 - лед тает на месте
+                                                                        </option>
+                                                                        <option value="46">46 - забереги остаточные
+                                                                        </option>
+                                                                        <option value="47">47 - наслуд</option>
+                                                                        <option value="48">48 - битый лед</option>
+                                                                        <option value="49">49 - блинчатый лед</option>
+                                                                        <option value="50">50 - ледяные поля</option>
+                                                                        <option value="51">51 - ледяная каша</option>
+                                                                        <option value="52">52 - стамуха</option>
+                                                                        <option value="53">53 - лед относит от берега
+                                                                        </option>
+                                                                        <option value="54">54 - лед прижимает к берегу
+                                                                        </option>
+                                                                        <option value="55">55 - Затор усилился и
+                                                                            распространился вверх по реке</option>
+                                                                        <option value="56">56 - Затор усилился и
+                                                                            сместился вниз по реке</option>
+                                                                        <option value="57">57 - Затор ослабевает
+                                                                        </option>
+                                                                        <option value="58">58 - Затор разрушается
+                                                                            подрывными и другими техническими средствами
+                                                                        </option>
+                                                                        <option value="59">59 - Затор разрушен</option>
+                                                                        <option value="60">60 - Взломанный лед</option>
+                                                                        <option value="61">61 - Навалы льда на берегу
+                                                                        </option>
+                                                                        <option value="62">62 - Лед прижимает к берегу
+                                                                        </option>
+                                                                        <option value="63">63 - лдст неполный</option>
+                                                                        <option value="64">64 - лдст с полыньями
+                                                                        </option>
+                                                                        <option value="65">65 - лдст</option>
+                                                                        <option value="66">66 - лдст с торосами</option>
+                                                                        <option value="67">67 - лдст с грядами торосов
+                                                                        </option>
+                                                                        <option value="68">68 - шуговая дорожка</option>
+                                                                        <option value="69">69 - подо льдом шуга</option>
+                                                                        <option value="70">70 - трещины в лдст</option>
+                                                                        <option value="71">71 - наледь</option>
+                                                                        <option value="72">72 - лед нависший</option>
+                                                                        <option value="73">73 - лед ярусный</option>
+                                                                        <option value="74">74 - лед на дне</option>
+                                                                        <option value="75">75 - река промерзла</option>
+                                                                        <option value="76">76 - лед искуственно разрушен
+                                                                        </option>
+                                                                        <option value="77">77 - наледная вода</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="hidden ice_int_ch">
+                                                                    <p class="text-center" style="opacity:0.4">
+                                                                        Интенсивность явления (баллы 1-10)</p>
+                                                                    <div class="form-group form-float">
+                                                                        <div class="form-line">
+                                                                            <input type="text"
+                                                                                class="form-control ice_int"
+                                                                                name="ice_int" id="ice_int">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row clearfix">
+                                <div class="col-xs-12 align-right">
+                                    <div class="btn-group " role="group">
+                                        <button type="button" class="btn btn-success waves-effect"
+                                            onclick="addGroup(922);">Добавить 922 группу</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row clearfix">
+                                <div class="col-xs-12 align-center">
+                                    <button type="button" class="btn btn-info waves-effect" onclick="createTelegram();">
+                                        <span>Сформировать</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row clearfix">
+                                <div class="col-sm-12">
+                                    <div class="header">
+                                        <h4 class="text-center">Телеграмма в коде КН-15</h4>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <textarea rows="6" class="form-control" placeholder="..." id="kh15_out"
+                                                style="font-size:xx-large"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row clearfix">
+                                <div class="col-xs-12 align-center">
+                                    <button type="button" class="btn btn-info waves-effect" onclick="sendKH15();">
+                                        <span>Отправить</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body pbd-temp-922" style="display:none">
+                        <div class="row clearfix">
+                            <div class="body">
+                                <div class="row clearfix">
+                                    <div class="col-md-3" id="tel_data">
+                                        <h2 class="card-inside-title text-center">Дата</h2>
+                                        <div class="input-daterange input-group">
+                                            <div class="form-line">
+                                                <input type="date" class="form-control ext_period">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row clearfix">
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control w_level" name="w_level">
+                                                <label class="form-label">Уровень воды (см)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 disabled">
+                                        <div class="form-group form-float">
+                                            <div class="form-line disabled">
+                                                <input type="text" class="form-control w_change" name="w_change">
+                                                <label class="form-label">Изменение уровня (см)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control w_20" name="w_20">
+                                                <label class="form-label">Уровень воды на 20:00 (см)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row clearfix">
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control w_t" name="w_t">
+                                                <label class="form-label">Температура воды</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control a_t" name="a_t">
+                                                <label class="form-label">Температура воздуха</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row clearfix">
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control rate" name="rate">
+                                                <label class="form-label">Расход воды (м3/с)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control fall" name="fall">
+                                                <label class="form-label">Осадки (мм)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 fallout"></div>
+                                </div>
+                                <div class="row clearfix icesnow">
+                                    <div class="col-md-3">
+                                        <div class="form-group form-float">
+                                            <div class="form-line">
+                                                <input type="text" class="form-control ice_h reset" name="ice_h">
+                                                <label class="form-label">Толщина льда</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 snow_s"></div>
+                                </div>
+                                <div class="row clearfix ice_group">
+                                    <div class="col-md-2 align-center" id="ice_add">
+                                        <h4 class="card-inside-title text-center">Ледовые явления</h4>
+                                        <button type="button"
+                                            class="btn btn-secondary waves-effect clone-selector">Добавить</button>
+                                        <button type="button"
+                                            class="btn btn-secondary waves-effect clone-delete">Удалить</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-item">
+                    <div class="card container-fluid ">
+                        <div class="header">
+                            <h4 class="text-center">Отправка информации</h4>
+                        </div>
+                        <div class="body general">
+                            <textarea placeholder="текст сообщения" id="general_out"></textarea>
+                            <button type="button" class="btn btn-info" onclick="sendGeneral();"
+                                id="send_general_out">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-item">
+                    <div class="card">
+                        <div class="header">
+                            <div class="row clearfix">
+                                <div class="col-sm-9">
+                                    <h2 class="card-inside-title align-center">Список постов</h2>
+                                    <div class="post-filter">
+                                        <select name="postsgroup" id='postsgroup' class="bootstrap-select form-control"
+                                            size="8" multiple data-live-search="true" data-actions-box="true">
+                                            <optgroup label="Екатерино-Никольск.">
+                                                <option value="05001">05001</option>
+                                            </optgroup>
+                                            <optgroup label="Ленинск">
+                                                <option value="05004">05004</option>
+                                            </optgroup>
+                                            <optgroup label="Нижнеспасское">
+                                                <option value="05008">05008</option>
+                                            </optgroup>
+                                            <optgroup label="Казакевичево">
+                                                <option value="05009">05009</option>
+                                            </optgroup>
+                                            <optgroup label="Хабаровск">
+                                                <option value="05012">05012</option>
+                                            </optgroup>
+                                            <optgroup label="Хабаровск">
+                                                <option value="05013">05013</option>
+                                            </optgroup>
+                                            <optgroup label="Елабуга">
+                                                <option value="05016">05016</option>
+                                            </optgroup>
+                                            <optgroup label="Троицкое">
+                                                <option value="05019">05019</option>
+                                            </optgroup>
+                                            <optgroup label="Малмыж">
+                                                <option value="05020">05020</option>
+                                            </optgroup>
+                                            <optgroup label="Комсомольск-на-Амуре">
+                                                <option value="05024">05024</option>
+                                            </optgroup>
+                                            <optgroup label="Мариинское">
+                                                <option value="05031">05031</option>
+                                            </optgroup>
+                                            <optgroup label="Биробиджан">
+                                                <option value="05063">05063</option>
+                                            </optgroup>
+                                            <optgroup label="Шереметьево">
+                                                <option value="05115">05115</option>
+                                            </optgroup>
+                                            <optgroup label="Новосоветское">
+                                                <option value="05117">05117</option>
+                                            </optgroup>
+                                            <optgroup label="Среднехорский">
+                                                <option value="05336">05336</option>
+                                            </optgroup>
+                                            <optgroup label="Лзп Катэн">
+                                                <option value="05349">05349</option>
+                                            </optgroup>
+                                            <optgroup label="Переяславка">
+                                                <option value="05354">05354</option>
+                                            </optgroup>
+                                            <optgroup label="Архангеловка">
+                                                <option value="05358">05358</option>
+                                            </optgroup>
+                                            <optgroup label="Верховье Урми">
+                                                <option value="05364">05364</option>
+                                            </optgroup>
+                                            <optgroup label="Кукан">
+                                                <option value="05365">05365</option>
+                                            </optgroup>
+                                            <optgroup label="Урми">
+                                                <option value="05370">05370</option>
+                                            </optgroup>
+                                            <optgroup label="Кур">
+                                                <option value="05375">05375</option>
+                                            </optgroup>
+                                            <optgroup label="р.Кур - с.Новокуровка">
+                                                <option value="05383">05383</option>
+                                            </optgroup>
+                                            <optgroup label="ГП2 р.Сита-с.К-Волконское">
+                                                <option value="05395">05395</option>
+                                            </optgroup>
+                                            <optgroup label="р. Анюй ниже Гобилли">
+                                                <option value="05397">05397</option>
+                                            </optgroup>
+                                            <optgroup label="Манома 1-я">
+                                                <option value="05403">05403</option>
+                                            </optgroup>
+                                            <optgroup label="Смидович">
+                                                <option value="05746">05746</option>
+                                            </optgroup>
+                                            <optgroup label="Николаевск-на-Амуре">
+                                                <option value="05805">05805</option>
+                                            </optgroup>
+                                            <optgroup label="Джалинда">
+                                                <option value="06005">06005</option>
+                                            </optgroup>
+                                            <optgroup label="Черняево">
+                                                <option value="06010">06010</option>
+                                            </optgroup>
+                                            <optgroup label="Кумара">
+                                                <option value="06016">06016</option>
+                                            </optgroup>
+                                            <optgroup label="Благовещенск">
+                                                <option value="06022">06022</option>
+                                            </optgroup>
+                                            <optgroup label="Заречная Слобода">
+                                                <option value="06275">06275</option>
+                                            </optgroup>
+                                            <optgroup label="Мазаново">
+                                                <option value="06286">06286</option>
+                                            </optgroup>
+                                            <optgroup label="Суражевка">
+                                                <option value="06287">06287</option>
+                                            </optgroup>
+                                        </select>
+                                        <button type='button' class='btn btn-success waves-effect'
+                                            onclick='savePresetBull();'>Сохранить набор постов</button>
+                                        <button type="button" class="btn btn-info waves-effect" id="get_bull_t">
+                                            <span>Получить данные</span>
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <!--                            <div class="col-sm-2">-->
+                                <!--                                <h2 class="card-inside-title align-center">Период</h2>-->
+                                <!--                                <div class="row">-->
+                                <!--                                    <div class="input-daterange input-group">-->
+                                <!--                                        <div class="form-line">-->
+                                <!--                                            <input type="date" id="select_bull_start" class="form-control">-->
+                                <!--                                        </div>-->
+                                <!--                                    </div>-->
+                                <!--                                </div>-->
+                                <!--                            </div>-->
+                            </div>
+                            <div class="row clearfix"></div>
+                        </div>
+                        <div class="body">
+                            <div class=" ">
+                                <div class="header align-center">
+                                    <span>
+                                        Гидрологическая информация за <span id="today_date"></span>
+                                        г.
+
+                                    </span>
+                                </div>
+                                <div class="body">
+                                    <div class="table-responsive container-fluid">
+                                        <div class="row clearfix">
+                                            <table class="table table-bordered table-striped table-hover dataTable"
+                                                width="100%" id="day_table"></table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-item report">
+                    <div class="card container-fluid">
+                        <div class="header">
+                            <h2 class="card-inside-title align-center">Отчет о доставке</h2>
+                        </div>
+                        <!-- //TODO отчет -->
+                        <div class="body report-body">
+                            <div class="report-grid">
+                                <div class="grid-header">Номер станции</div>
+                                <div class="grid-header">Статус доставки</div>
+                                <div class="grid-header">Последняя успешная доставка</div>
+
+                                <!-- Сюда будут добавляться данные через JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-item">
+                    <div class="card container-fluid settings">
+                        <div class="header">
+                            <h2 class="card-inside-title align-center">Настройки</h2>
+                        </div>
+                        <div class="body settings-body"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Отправка температуры воды</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">Подтвердите отправку данных
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+                        <button type="button" class="btn btn-primary" onclick="modalSendWater();">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="myModal">
+        <div class="content-modal">
+            <div class="grid-modal">
+                <div class="loader"></div>
+                <p class="sendP">Подождите проверка отправки...</p>
+                <div class="timer">50</div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!--<environment exclude="Development">-->
+    <script type="text/javascript">
+        var rootDir = "/hydro/";
+    </script>
+    <!--</environment>-->
+    <!-- Jquery Core Js -->
+    <script src="assets/plugins/jquery/jquery.min.js"></script>
+    <!--<script src="assets/plugins/autosize/autosize.min.js"></script>-->
+    <script src="assets/select.js"></script>
+    <script src="assets/collapse.js"></script>
+    <script src="assets/settings.js"></script>
+    <script src="assets/report.js"></script>
+    <!-- Slimscroll Plugin Js -->
+    <!--<script src="assets/plugins/jquery-slimscroll/jquery.slimscroll.js"></script>-->
+    <!-- Moment Plugin Js -->
+    <script src="assets/plugins/momentjs/moment-with-locales.min.js"></script>
+    <!-- Waves Effect Plugin Js -->
+    <!--<script src="assets/plugins/node-waves/waves.js"></script>-->
+    <!-- Sweet alert-->
+    <script src="assets/plugins/sweetalert/sweetalert.min.js"></script>
+    <!--PrintThis-->
+    <script src="assets/plugins/printThis/printThis.min.js"></script>
+    <!-- Custom Js -->
+    <!--DataTables-->
+    <script src="assets/plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js"></script>
+    <!--<script src="assets/plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js"></script>-->
+    <script src="assets/plugins/DataTables/Responsive-2.2.2/js/dataTables.responsive.min.js"></script>
+    <script src="assets/plugins/DataTables/KeyTable-2.5.0/js/keyTable.bootstrap4.min.js"></script>
+    <script src="assets/plugins/DataTables/FixedHeader-3.1.4/js/dataTables.fixedHeader.min.js"></script>
+    <script src="assets/plugins/DataTables/Buttons-1.5.4/js/dataTables.buttons.min.js"></script>
+    <script src="assets/plugins/DataTables/Buttons-1.5.4/js/buttons.html5.min.js"></script>
+    <script src="assets/plugins/DataTables/Buttons-1.5.4/js/buttons.colVis.min.js"></script>
+    <script src="assets/plugins/DataTables/Buttons-1.5.4/js/buttons.print.js"></script>
+    <script src="assets/plugins/DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script src="assets/plugins/DataTables/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script src="assets/plugins/DataTables/JSZip-2.5.0/jszip.min.js"></script>
+    <!--Highcharts-->
+    <script src="assets/plugins/highcharts/code/highcharts.min.js"></script>
+    <script src="assets/plugins/highcharts/code/bundle.min.js"></script>
+    <!-- page specific js -->
+    <script src="assets/plugins/inputmask/jquery.inputmask.min.js"></script>
+    <!--<script src="assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>-->
+    <script src="assets/post_send.js"></script>
+    <script src="assets/edit_post.js"></script>
+    <script src="assets/post_info.js"></script>
+</body>
+
+</html>
