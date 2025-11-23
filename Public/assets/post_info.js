@@ -328,10 +328,10 @@ function getCharts() {
       });
       $("#post_level_" + post_index).text(
         "Пост: " +
-          parseInt(data1[data1.length - 1][1]) +
-          " см (" +
-          moment(data1[data1.length - 1][0]).format("YYYY-MM-DD HH:mm") +
-          ")"
+        parseInt(data1[data1.length - 1][1]) +
+        " см (" +
+        moment(data1[data1.length - 1][0]).format("YYYY-MM-DD HH:mm") +
+        ")"
       );
     } else {
       $("#post_level_" + post_index).text("Пост: нет данных");
@@ -370,10 +370,10 @@ function getCharts() {
       });
       $("#post_temp_" + post_index).text(
         "Температура: " +
-          parseFloat(data1[data1.length - 1][1]) +
-          " С (" +
-          moment(data1[data1.length - 1][0]).format("YYYY - MM - DD HH: mm") +
-          ")"
+        parseFloat(data1[data1.length - 1][1]) +
+        " С (" +
+        moment(data1[data1.length - 1][0]).format("YYYY - MM - DD HH: mm") +
+        ")"
       );
     } else {
       $("#post_temp_" + post_index).text("Температура: нет данных");
@@ -405,7 +405,7 @@ function getPosts(
     url: "api/getPosts",
     async: false,
     data: param,
-    success: function (data) {},
+    success: function (data) { },
     complete: function (response) {
       //var res = JSON.parse(response.responseJSON);
       $(".spinner-main").hide();
@@ -449,13 +449,13 @@ function updatePosts() {
       });
       $("#post_level_" + post_index).text(
         "Пост: " +
-          parseInt(array[array.length - 1][1]) +
-          " см (" +
-          moment
-            .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
-            .local()
-            .format("YYYY-MM-DD HH:mm") +
-          ")"
+        parseInt(array[array.length - 1][1]) +
+        " см (" +
+        moment
+          .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
+          .local()
+          .format("YYYY-MM-DD HH:mm") +
+        ")"
       );
     }
   });
@@ -525,13 +525,13 @@ function updateTemp() {
       });
       $("#post_temp_" + post_index).text(
         "Температура: " +
-          parseFloat(array[array.length - 1][1]) +
-          " C (" +
-          moment
-            .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
-            .local()
-            .format("YYYY-MM-DD HH:mm") +
-          ")"
+        parseFloat(array[array.length - 1][1]) +
+        " C (" +
+        moment
+          .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
+          .local()
+          .format("YYYY-MM-DD HH:mm") +
+        ")"
       );
     }
   });
@@ -1566,8 +1566,8 @@ function getCookie(name) {
   let matches = document.cookie.match(
     new RegExp(
       "(?:^|; )" +
-        name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, "\\$1") +
-        "=([^;]*)"
+      name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, "\\$1") +
+      "=([^;]*)"
     )
   );
   return matches ? decodeURIComponent(matches[1]) : undefined;
@@ -1641,9 +1641,8 @@ $(document).ready(function () {
         const isReportTab = $(this).hasClass("report");
         console.log("isReportTab: ", isReportTab);
         if (isReportTab) {
-          //!   showModalWithTimer();
-
-          //   showSpinner();
+          //! showModalWithTimer();
+          //  showSpinner();
           //! тут должна вызываться функция, которая будет запрашивать imap
           mainStartReport();
 

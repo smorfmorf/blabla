@@ -62,7 +62,8 @@ async function checkDSNById(dsnId, stationId) {
 
     // Ищем письма от mailer-daemon
     const searchCriteria = [["FROM", "mailer-daemon"], "UNSEEN"];
-    const fetchOptions = { bodies: [""], markSeen: true };
+    const fetchOptions = { bodies: [""] };
+    // markSeen: true
 
     const messages = await connection.search(searchCriteria, fetchOptions);
 
@@ -106,14 +107,21 @@ app.get("/report", async (req, res) => {
   //!1  читаем dsnId и stationId из файла которые получили при отправке
   const FILE_DSN = path.join(__dirname, "./dsnId_AND_stationId.json");
   let allDsnIdAndStationId = [];
+
   if (fs.existsSync(FILE_DSN)) {
     try {
       const fileContent = fs.readFileSync(FILE_DSN, "utf8");
       allDsnIdAndStationId = JSON.parse(fileContent);
+
+      //TODO НУЖНО ЛИ ЭТО ДЕЛАТЬ?
+      fs.unlinkSync(FILE_DSN);
+
     } catch (error) {
       console.error("Ошибка чтения конфига:", error);
     }
   }
+
+  const lastTime = allDsnIdAndStationId[allDsnIdAndStationId.length - 1]?.date;
 
   //!2  получаем статусы по DSN ID из Яндекса и сохраняем в файл
   let allReports = [];
@@ -122,58 +130,79 @@ app.get("/report", async (req, res) => {
     `../Public/assets/jsons/data/allReports.json`
   );
 
-  //! Задержка 40 сек чтобы дождаться DSN
-  // await new Promise((resolve) => setTimeout(resolve, 45_000));
+  let timeDiff = 0;
+  if (lastTime) {
+    timeDiff = Date.now() - lastTime;
+    console.log('timeDiff сек:', (timeDiff / 1000).toFixed(1));
+  }
 
-  for (const obj of allDsnIdAndStationId) {
-    const { foundStatus, stationId } = await checkDSNById(
-      obj.dsnId,
-      obj.stationId
-    );
-    console.log("obj: ", obj);
-    console.log("foundStatus: ", foundStatus, "stationId: ", stationId);
+  if (allDsnIdAndStationId.length > 0) {
 
-    if (fs.existsSync(FILE)) {
-      try {
-        const fileContent = fs.readFileSync(FILE, "utf8");
-        allReports = JSON.parse(fileContent);
-      } catch (error) {
-        console.error("Ошибка чтения конфига:", error);
-      }
+    if (timeDiff < 45_000) {
+      // меньше 45 секунд — не обрабатывать
+      console.log('Ещё рано — прошло меньше 45 секунд');
+      //! Задержка 40 сек чтобы дождаться DSN
+      await new Promise((resolve) => setTimeout(resolve, 45_000));
+    }
 
-      // if (foundStatus === "2.0.0") {
-      // Ищем существующую запись
-      const existingIndex = allReports.findIndex(
-        (report) => report.stationId === stationId
+
+    for (const obj of allDsnIdAndStationId) {
+      const data = await checkDSNById(
+        obj.dsnId,
+        obj.stationId
       );
 
-      console.log("existingIndex: ", existingIndex);
+      const foundStatus = data?.foundStatus
+      const stationId = data?.stationId
 
-      const newReport = {
-        stationId,
-        status: foundStatus,
-        lastDateUpdate: new Date().toLocaleString("ru-RU", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      };
+      console.log("obj: ", obj);
+      console.log("foundStatus: ", foundStatus, "stationId: ", stationId);
 
-      // Обновляем или добавляем
-      if (existingIndex !== -1) {
-        allReports[existingIndex] = newReport;
-      } else {
-        allReports.push(newReport);
+      if (fs.existsSync(FILE)) {
+        try {
+          const fileContent = fs.readFileSync(FILE, "utf8");
+          allReports = JSON.parse(fileContent);
+        } catch (error) {
+          console.error("Ошибка чтения конфига:", error);
+        }
+
+        if (foundStatus === "2.0.0" || foundStatus === "5.1.1" || foundStatus === "5.0.0") {
+          // Ищем существующую запись
+          const existingIndex = allReports.findIndex(
+            (report) => report.stationId === stationId
+          );
+
+          console.log("existingIndex: ", existingIndex);
+
+          const newReport = {
+            stationId,
+            status: foundStatus,
+            lastDateUpdate: new Date().toLocaleString("ru-RU", {
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          };
+
+          // Обновляем или добавляем
+          if (existingIndex !== -1) {
+            allReports[existingIndex] = newReport;
+          } else {
+            allReports.push(newReport);
+          }
+
+
+          fs.writeFileSync(FILE, JSON.stringify(allReports, null, 2), "utf8");
+          console.log(`✅ Записано ${allReports.length} отчетов в файл`);
+        }
       }
-      // }
     }
+  } else {
+    console.log("Нету новых DSN для обработки");
   }
-  fs.writeFileSync(FILE, JSON.stringify(allReports, null, 2), "utf8");
-  console.log(`✅ Записано ${allReports.length} отчетов в файл`);
-
-  res.json({ message: "ok" });
+  res.json({ message: "report ok" });
 });
 
 app.get(
@@ -192,6 +221,10 @@ app.get(
       `stationId:${result.stationId}`
     );
 
+    if (result.stationId == undefined) {
+      res.send(result.message);
+      return;
+    }
     // result.dsnId
     // result.stationId
 
@@ -214,6 +247,7 @@ app.get(
     const newReport = {
       dsnId: result.dsnId,
       stationId: result.stationId,
+      date: Date.now()
     };
 
     // Обновляем или добавляем
@@ -278,7 +312,7 @@ app.get("/get_hydro_graph", async (req, res) => {
         "utf8"
       )
     );
-  } catch (error) {}
+  } catch (error) { }
   res.json(result);
 });
 app.get("/config.json", (req, res) => {
@@ -334,7 +368,7 @@ app.put("/config.json", async (req, res) => {
 //   );
 // });
 
-app.listen(3333, "0.0.0.0", () => {
-  console.log("Server running on http://0.0.0.0:3333");
+app.listen(3333, () => {
+  console.log("Server running on http://localhost:3333");
   console.log("Other devices can access via: http://YOUR-IP:3333");
 });

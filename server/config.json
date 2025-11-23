@@ -1,10 +1,10 @@
 {
   "webserver_port": 3333,
   "mail_host": "smtp.yandex.ru",
-  "sender_mail": "ugms27@yandex.ru",
+  "sender_mail": "Azazelllo0011@yandex.ru",
   "smtpServerPort": 465,
-  "mail_login": "ugms27@yandex.ru",
-  "mail_pass": "hhjzngsvcxbpcqqt",
+  "mail_login": "Azazelllo0011@yandex.ru",
+  "mail_pass": "glzofekdrmragswp",
   "yandex_cid": "72b3987f3dcd48fbbb93db650f6916d3",
   "yandex_secret": "5eb27116b71d43418f9584c22cbd47b3",
   "oauthToken": "y0__xCZ5KCCBhjFxzsg_rrGkRW1g-aKmTBVCNf2oG7nwPMqdtycVg",
@@ -15,7 +15,7 @@
   "header_alarm": "",
   "header_internal": "",
   "remote_path": "disk:/HYDRO",
-  "mail_unimas": "mmaxim2312@bk.ru",
+  "mail_unimas": "Azazelllo00111@yandex.ru",
   "bulletin_api_key": "659e4e59bf285ce78dd0c91a5ab4eb6ed22513a76bb6aa941e6d63e7b147d046",
   "listPosts": [
     "05001",

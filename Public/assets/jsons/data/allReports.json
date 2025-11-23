@@ -1,8 +1,8 @@
 [
   {
     "stationId": "05001",
-    "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 13:49"
+    "status": "5.1.1",
+    "lastDateUpdate": "23.11.2025, 02:48"
   },
   {
     "stationId": "06010",
@@ -36,8 +36,8 @@
   },
   {
     "stationId": "05383",
-    "status": null,
-    "lastDateUpdate": "21.11.2025, 14:34"
+    "status": "2.0.0",
+    "lastDateUpdate": "23.11.2025, 01:08"
   },
   {
     "stationId": "05117",
