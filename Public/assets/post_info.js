@@ -328,10 +328,10 @@ function getCharts() {
       });
       $("#post_level_" + post_index).text(
         "Пост: " +
-        parseInt(data1[data1.length - 1][1]) +
-        " см (" +
-        moment(data1[data1.length - 1][0]).format("YYYY-MM-DD HH:mm") +
-        ")"
+          parseInt(data1[data1.length - 1][1]) +
+          " см (" +
+          moment(data1[data1.length - 1][0]).format("YYYY-MM-DD HH:mm") +
+          ")"
       );
     } else {
       $("#post_level_" + post_index).text("Пост: нет данных");
@@ -370,10 +370,10 @@ function getCharts() {
       });
       $("#post_temp_" + post_index).text(
         "Температура: " +
-        parseFloat(data1[data1.length - 1][1]) +
-        " С (" +
-        moment(data1[data1.length - 1][0]).format("YYYY - MM - DD HH: mm") +
-        ")"
+          parseFloat(data1[data1.length - 1][1]) +
+          " С (" +
+          moment(data1[data1.length - 1][0]).format("YYYY - MM - DD HH: mm") +
+          ")"
       );
     } else {
       $("#post_temp_" + post_index).text("Температура: нет данных");
@@ -405,7 +405,7 @@ function getPosts(
     url: "api/getPosts",
     async: false,
     data: param,
-    success: function (data) { },
+    success: function (data) {},
     complete: function (response) {
       //var res = JSON.parse(response.responseJSON);
       $(".spinner-main").hide();
@@ -449,13 +449,13 @@ function updatePosts() {
       });
       $("#post_level_" + post_index).text(
         "Пост: " +
-        parseInt(array[array.length - 1][1]) +
-        " см (" +
-        moment
-          .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
-          .local()
-          .format("YYYY-MM-DD HH:mm") +
-        ")"
+          parseInt(array[array.length - 1][1]) +
+          " см (" +
+          moment
+            .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
+            .local()
+            .format("YYYY-MM-DD HH:mm") +
+          ")"
       );
     }
   });
@@ -525,13 +525,13 @@ function updateTemp() {
       });
       $("#post_temp_" + post_index).text(
         "Температура: " +
-        parseFloat(array[array.length - 1][1]) +
-        " C (" +
-        moment
-          .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
-          .local()
-          .format("YYYY-MM-DD HH:mm") +
-        ")"
+          parseFloat(array[array.length - 1][1]) +
+          " C (" +
+          moment
+            .utc(array[array.length - 1][0], "YYYY-MM-DD HH:mm")
+            .local()
+            .format("YYYY-MM-DD HH:mm") +
+          ")"
       );
     }
   });
@@ -1566,8 +1566,8 @@ function getCookie(name) {
   let matches = document.cookie.match(
     new RegExp(
       "(?:^|; )" +
-      name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, "\\$1") +
-      "=([^;]*)"
+        name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, "\\$1") +
+        "=([^;]*)"
     )
   );
   return matches ? decodeURIComponent(matches[1]) : undefined;
@@ -1600,36 +1600,36 @@ function deleteCookie(name) {
   });
 }
 
-function showModalWithTimer() {
-  const modal = document.querySelector(".myModal");
-  const timerElement = document.querySelector(".timer");
-  let seconds = 60;
+// function showModalWithTimer() {
+//   const modal = document.querySelector(".myModal");
+//   const timerElement = document.querySelector(".timer");
+//   let seconds = 60;
 
-  // Показываем модальное окно
-  modal.style.display = "grid";
+//   // Показываем модальное окно
+//   modal.style.display = "grid";
 
-  // Обновляем таймер
-  timerElement.textContent = seconds;
+//   // Обновляем таймер
+//   timerElement.textContent = seconds;
 
-  const countdown = setInterval(() => {
-    seconds--;
-    timerElement.textContent = seconds;
+//   const countdown = setInterval(() => {
+//     seconds--;
+//     timerElement.textContent = seconds;
 
-    if (seconds <= 0) {
-      clearInterval(countdown);
-      modal.style.display = "none";
-    }
-  }, 1000);
+//     if (seconds <= 0) {
+//       clearInterval(countdown);
+//       modal.style.display = "none";
+//     }
+//   }, 1000);
+// }
+
+const myModal = document.querySelector(".myModal");
+function showSpinner() {
+  document.querySelector(".myModal").style.display = "grid";
 }
 
-// const myModal = document.querySelector(".myModal");
-// function showSpinner() {
-//   document.querySelector(".myModal").style.display = "grid";
-// }
-
-// function hideSpinner() {
-//   document.querySelector(".myModal").style.display = "none";
-// }
+function hideSpinner() {
+  document.querySelector(".myModal").style.display = "none";
+}
 
 $(document).ready(function () {
   $(".tabs-wrapper").each(function () {
@@ -1642,7 +1642,7 @@ $(document).ready(function () {
         console.log("isReportTab: ", isReportTab);
         if (isReportTab) {
           //! showModalWithTimer();
-          //  showSpinner();
+          showSpinner();
           //! тут должна вызываться функция, которая будет запрашивать imap
           mainStartReport();
 
@@ -1652,14 +1652,14 @@ $(document).ready(function () {
               console.log("Ответ от сервера:", data);
 
               mainStartReport();
-              //   hideSpinner();
+              hideSpinner();
               // Скрываем модалку при успешном ответе
-              document.querySelector(".myModal").style.display = "none";
+              // document.querySelector(".myModal").style.display = "none";
             })
             .catch((error) => {
-              //   hideSpinner();
+              hideSpinner();
               // Скрываем модалку при успешном ответе
-              document.querySelector(".myModal").style.display = "none";
+              // document.querySelector(".myModal").style.display = "none";
               console.error("Ошибка загрузки отчетов:", error);
             });
           //! КАК ТУТ СДЕЛАТЬ FETCH запрос

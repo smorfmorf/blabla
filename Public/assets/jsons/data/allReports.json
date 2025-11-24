@@ -1,52 +1,12 @@
 [
   {
     "stationId": "05001",
-    "status": "5.1.1",
-    "lastDateUpdate": "23.11.2025, 02:48"
-  },
-  {
-    "stationId": "06010",
     "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 13:54"
+    "lastDateUpdate": "24.11.2025, 09:32"
   },
   {
-    "stationId": "05063",
+    "stationId": "05019",
     "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 13:55"
-  },
-  {
-    "stationId": "06022",
-    "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 13:58"
-  },
-  {
-    "stationId": "06286",
-    "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 14:02"
-  },
-  {
-    "stationId": "05365",
-    "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 14:03"
-  },
-  {
-    "stationId": "05746",
-    "status": "2.0.0",
-    "lastDateUpdate": "21.11.2025, 14:09"
-  },
-  {
-    "stationId": "05383",
-    "status": "2.0.0",
-    "lastDateUpdate": "23.11.2025, 01:08"
-  },
-  {
-    "stationId": "05117",
-    "status": null,
-    "lastDateUpdate": "21.11.2025, 14:41"
-  },
-  {
-    "stationId": "05375",
-    "status": "5.0.0",
-    "lastDateUpdate": "21.11.2025, 14:58"
+    "lastDateUpdate": "24.11.2025, 14:31"
   }
 ]

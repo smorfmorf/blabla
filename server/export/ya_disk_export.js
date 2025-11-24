@@ -88,10 +88,10 @@ async function send_Station_info(
     if (flag) {
       strLocation = `/HYDRO/bulletin/${station}.json`;
     }
-
-    if (report) {
-      strLocation = `/HYDRO/report/report.json`;
-    }
+    //TODO не забыть расскоментить
+    // if (report) {
+    //   strLocation = `/HYDRO/report/${station}.json`;
+    // }
 
     const { href, method } = await disk.upload.link(
       API_TOKEN,
@@ -114,11 +114,6 @@ async function send_Station_info(
       method: method,
     };
     const uploadStream = request(options);
-
-    // const uploadStream2 = request({ ...parse(href), method });
-    // console.log("uploadStream: ", uploadStream);
-    // console.log("uploadStream2: ", uploadStream2);
-
     fileStream.pipe(uploadStream);
     fileStream.on("end", () => uploadStream.end());
 
@@ -145,4 +140,5 @@ function addMonth(date) {
 
 module.exports = {
   ya_diskExport,
+  send_Station_info,
 };

@@ -104,6 +104,26 @@ async function ya_diskImport() {
       JSON.stringify(data, null, 2)
     );
 
+    // //TODO не забыть раскоментить
+    // if (!FLG) {
+    //   console.log(
+    //     "\x1b[33m%s\x1b[0m",
+    //     "Скачиваю все отчеты (allReport) при первом запуске"
+    //   );
+    //   const href = await info.download.link(
+    //     API_TOKEN,
+    //     `disk:/HYDRO/report/report.json`
+    //   );
+
+    //   const { data } = await axios.get(href.href);
+    //   console.log("Data: axios ", data);
+
+    //   await writeFile(
+    //     path.join(__dirname, `../../Public/assets/jsons/data/allReports.json`),
+    //     JSON.stringify(data, null, 2)
+    //   );
+    // }
+
     FLG = true;
   } catch (err) {
     console.error("Скачка с яндекса не доступна");
